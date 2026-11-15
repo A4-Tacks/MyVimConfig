@@ -77,19 +77,20 @@ endfunction
 function! s:double_quote()
     let col = col('.')-1
     let line = getline('.')
+    let pos = getpos('.')
+    let pos[2] += 1
 
     let left = col ? line[:col-1] : ''
     let right = line[col:]
 
     if left =~ '\v%(^|[^\\])%(\\\\)*\\$' || &filetype == 'vim' && left =~ '^ *$'
-        call s:insert_solid('"', "l")
+        call s:insert_solid('"')
+        call setpos('.', pos)
         return
     endif
 
     if right =~ '^"'
         " 不能用 norm!l 因为开着pum貌似用不了
-        let pos = getpos('.')
-        let pos[2] += 1
         call setpos('.', pos)
         return
     endif
