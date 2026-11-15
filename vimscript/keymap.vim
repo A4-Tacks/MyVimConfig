@@ -95,6 +95,10 @@ function! s:double_quote()
         return
     endif
 
+    if &filetype =~ '^\%(python\|toml\)' && left =~ '""$'
+        call s:insert_solid('""')
+    endif
+
     call s:insert_solid('""', left =~ '"$' ? "h" : "")
 endfunction
 inoremap " <cmd>call <SID>double_quote()<cr>
