@@ -61,6 +61,8 @@ function SetTitle()
 endfunction
 autocmd TerminalWinOpen * set nowrap " {{{1
 
+autocmd BufEnter,FileType * setlocal formatoptions+=/mBrj formatoptions-=o " {{{1
+
 " Enter normal disbale paste {{{1
 function ClosePaste()
     if &paste

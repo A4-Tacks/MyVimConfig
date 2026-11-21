@@ -45,7 +45,7 @@ set shiftwidth=4
 " o: 进行例如 norm_o 时插入注释
 " m: 断行时对于扩展 Ascii 之外的字符视为一个完整词
 " B: 合并行时, 不要在两个扩展 Ascii 之外的字符之间插入空格 (被M选项覆盖)
-autocmd BufEnter * set formatoptions+=/mBrj formatoptions-=o
+" 移至 autocmd , for after ftplugin on
 
 " AutoIndent and 智能缩进
 set autoindent smartindent
