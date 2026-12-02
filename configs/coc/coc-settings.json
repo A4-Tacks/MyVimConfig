@@ -116,6 +116,10 @@
             "type": "sub_items"
         },
         {
+            "path": "std::simd",
+            "type": "sub_items"
+        },
+        {
             "path": "std::f16::consts",
             "type": "sub_items"
         },
