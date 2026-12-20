@@ -104,8 +104,48 @@
             "type": "sub_items"
         },
         {
+            "path": "std::mem::type_info",
+            "type": "sub_items"
+        },
+        {
             "path": "std::intrinsics",
             "type": "sub_items"
+        },
+        {
+            "path": "std::intrinsics::mir",
+            "type": "sub_items"
+        },
+        {
+            "path": "std::ascii::Char",
+            "type": "variants"
+        },
+        {
+            "path": "std::mem::type_info::TypeKind",
+            "type": "variants"
+        },
+        {
+            "path": "std::intrinsics::AtomicOrdering",
+            "type": "variants"
+        },
+        {
+            "path": "std::intrinsics::mir::CastKind",
+            "type": "variants"
+        },
+        {
+            "path": "std::intrinsics::mir::BasicBlock",
+            "type": "variants"
+        },
+        {
+            "path": "std::intrinsics::mir::Safety",
+            "type": "variants"
+        },
+        {
+            "path": "std::intrinsics::mir::PointerCoercion",
+            "type": "variants"
+        },
+        {
+            "path": "std::intrinsics::simd::SimdAlign",
+            "type": "variants"
         },
         {
             "path": "std::hint",
