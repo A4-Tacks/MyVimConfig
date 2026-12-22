@@ -382,6 +382,10 @@ function! ShowBufferInfo()
                 \   &bomb ? ' bomb' : '',
                 \   )]
     let lines += [trim(execute("norm!g\<c-g>"))]
+    let windowed_legacy = len(trim(execute("norm!\<c-g>"))) >= &columns - 3
+    if windowed_legacy
+        let lines += [trim(execute("norm!\<c-g>"))]
+    endif
     call popup_create(lines, #{
                 \   line: &lines,
                 \   col: 1,
@@ -390,7 +394,9 @@ function! ShowBufferInfo()
                 \   moved: 'any',
                 \   filter: { id, key -> key != "\<CursorHold>" && key != "\<CR>" && popup_close(id) && 0 },
                 \ })
-    execute "norm!\<c-g>"
+    if !windowed_legacy
+        execute "norm!\<c-g>"
+    endif
 endfunction
 nnoremap <silent><C-g> :call ShowBufferInfo()<cr>
 " }}}
