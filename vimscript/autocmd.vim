@@ -171,13 +171,21 @@ call AutoLightWordTimer(135)
 autocmd TextChangedI * if foldclosed('.') != -1 | foldopen! | en
 " Load plugged {{{1
 aug SetDefaultFileTypeOptions
-    autocmd Syntax * call SetDefaultFileTypeOptions()
+    autocmd FileType * call SetDefaultFileTypeOptions()
 aug end
 function! s:set(tbl)
+    if !exists('b:user_custom_ft_options')
+        let b:user_custom_ft_options = []
+    endif
     for [k, v] in items(a:tbl)
         execute 'setlocal '.k..'='.v
         silent execute 'do OptionSet '.k
+        call add(b:user_custom_ft_options, k)
     endfor
+endfunction
+function! s:mapped(...)
+    let b:user_custom_ft_extra_undo = join(map(copy(a:000), {_, v
+                \-> $'exe ''{v[0]}unmap <buffer> {substitute(v[1:], "'", "''", 'g')}'''}), ' | ')
 endfunction
 " Fold Text {{{2
 function! s:make_indent_line(line) abort
@@ -233,6 +241,18 @@ endfunction
 function SetDefaultFileTypeOptions()
     " 设置映射 属性 参数 及启动插件
 
+    if exists('b:user_custom_ft_options')
+        for option in b:user_custom_ft_options
+            execute $'setlocal {option}<'
+            silent execute 'do OptionSet '.option
+        endfor
+        let b:user_custom_ft_options = []
+    endif
+    if exists('b:user_custom_ft_extra_undo')
+        execute b:user_custom_ft_extra_undo
+        let b:user_custom_ft_extra_undo = ''
+    endif
+
     " define literals {{{
     let expr = 'expr'
     let syntax = 'syntax'
@@ -252,6 +272,7 @@ function SetDefaultFileTypeOptions()
                     \: getline('.')[:col('.')-1] =~ '\>($' ? '::<lt>><Left>'
                     \: getline('.')[:col('.')-1] =~ '[,>]$' ? '<lt>><Left>'
                     \: '<lt>'
+        call s:mapped('i!', 'i#b', 'i<lt>')
         call s:set(#{foldmethod: syntax, foldtext: "\<SID>place_fold_text()"})
 
     elseif l:type == 'sh'
@@ -275,6 +296,7 @@ function SetDefaultFileTypeOptions()
         nmap <buffer><silent> <C-F9> _vg_<C-F9>
         imap <buffer><silent> <F9>   <esc><F9>
         imap <buffer><silent> <C-F9> <esc><C-F9>
+        call s:mapped('x<F9>', 'x<C-F9>', 'n<F9>', 'n<C-F9>', 'i<F9>', 'i<C-F9>')
         call s:set(#{foldmethod: syntax, tabstop: 8})
 
     elseif l:type == 'cpp'
@@ -291,6 +313,7 @@ function SetDefaultFileTypeOptions()
 
     elseif l:type =~# 'commit'
         inoremap <buffer> #b Example<cr>---<cr>```rust<cr>```<cr><cr>**Before this PR**<cr><cr>**After this PR**<cr><cr>```rust<cr>```<esc>k03lvg_<c-g>
+        call s:mapped('i#b')
 
     elseif l:type =~# 'markdown'
         inoremap <buffer> #b > [!NOTE]<cr><end><esc>kg_hv3ho<c-g>
@@ -306,6 +329,7 @@ function SetDefaultFileTypeOptions()
                     \ getline('.') !~ '^===$' ? '=' :
                     \ !search('\S\n\%.l\@!=\{3,}$', 'nwb') ? repeat('=', 76) :
                     \ repeat('=', max([1, len(getline(search('\S\n\%.l\@!=\{3,}$', 'nwb') + 1)) - 3]))
+        call s:mapped('i#b', 'i-', 'i=')
 
     endif
 
