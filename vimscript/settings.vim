@@ -200,6 +200,10 @@ set fillchars=vert:│,fold:─,foldopen:─,foldclose:+,foldsep:│
 set fillchars+=diff:─,eob:~,lastline:@
 
 
+" 这个过于严格了, 我需要 modeline:nowrap
+set nomodelinestrict
+
+
 
 " Moust mode shape(形状)
 let &t_SI.="\e[6 q" " SI = INSERT mode
